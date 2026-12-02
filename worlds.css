@@ -24,11 +24,11 @@
 #projects .project-card:first-child h2{font-size:clamp(2.1rem,4vw,4rem)}
 #projects .project-card:first-child .project-links{margin-top:12px}
 #grades .horizontal-timeline{display:grid;grid-template-columns:1fr;gap:0;max-width:900px}
-.timeline-step{grid-template-columns:59px 1fr;grid-template-rows:auto;gap:15px;position:relative;padding-bottom:15px}
-.timeline-step::before{content:"";position:absolute;left:29px;top:24px;bottom:-19px;border-left:1px solid rgb(var(--rgb)/.58)}
+.timeline-step{grid-template-columns:65px minmax(0,1fr);grid-template-rows:auto;gap:15px;position:relative;padding-bottom:15px}
+.timeline-step::before{content:"";position:absolute;left:32px;top:24px;bottom:-19px;border-left:1px solid rgb(var(--rgb)/.58)}
 .timeline-step:last-child::before{display:none}
-.timeline-step .circle{height:40px;width:40px;align-self:start;justify-self:center;display:grid;place-items:center;background:#131824;border:1px solid var(--accent);transform:rotate(45deg) scale(.78)}
-.timeline-step .circle span{transform:rotate(-45deg)}
+.timeline-step .circle{min-height:38px;width:100%;align-self:start;justify-self:center;display:grid;place-items:center;background:#131824;border:1px solid var(--accent);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.timeline-step .circle span{padding-inline:3px;font-size:.75rem}
 #grades .step-card{min-height:0;padding:19px 21px;border-top-width:1px}
 #grades .step-card>p>strong{color:var(--accent)}
 .sem-list{display:grid;gap:8px;padding:0;list-style:none}
@@ -87,7 +87,7 @@ html[data-motion="off"] .arcade-stage[data-move="blast"] .stage-effects{width:10
 @media(max-width:560px){
  #projects .project-container,#contact .contact-container{grid-template-columns:1fr}
  #achievements .achievement-card{grid-template-columns:1fr;justify-items:start}
- .timeline-step{grid-template-columns:36px 1fr;gap:9px}.timeline-step::before{left:17px}
+ .timeline-step{grid-template-columns:60px minmax(0,1fr);gap:9px}.timeline-step::before{left:29px}
  #grades .step-card{padding-inline:12px}.sem-list li{gap:6px;font-size:.91rem}
  .hero-dante span{padding:5px 4px;letter-spacing:.015em}
 }
