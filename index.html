@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="style.css?v=arcade">
 <link rel="stylesheet" href="agency.css?v=arcade">
-<link rel="stylesheet" href="worlds.css?v=loadout">
+<link rel="stylesheet" href="worlds.css?v=hall">
 <link rel="preload" as="image" href="assets/dante-idle.webp">
 <link rel="preload" as="image" href="assets/dante-encore.webp">
 <script src="portfolio.js?v=arcade" defer></script>
@@ -94,7 +94,7 @@
  <div class="world-intro wrap"><p class="eyebrow"><span></span> THE ARSENAL</p><h1 tabindex="-1">My <em>Skills</em></h1><p class="world-description">The languages, frameworks, and tools I use to build and deploy.</p></div>
  <div class="world-content wrap">
   <section class="loadout" aria-labelledby="loadout-title">
-   <div class="loadout-head"><div><h2 id="loadout-title">Loadout</h2><p id="loadout-help">Swipe or use the arrows to browse your skills.</p></div>
+   <div class="loadout-head"><div><h2 id="loadout-title">Loadout</h2><p id="loadout-help">Swipe or use the arrows to browse skills.</p></div>
     <div class="loadout-controls" hidden><button type="button" data-skill-step="-1" aria-label="Previous skill" aria-controls="skill-track">‹</button><output aria-live="polite">01 / 07</output><button type="button" data-skill-step="1" aria-label="Next skill" aria-controls="skill-track">›</button></div>
    </div>
    <div id="skill-track" class="skill-track" tabindex="0" aria-label="Skill cards" aria-describedby="loadout-help">
@@ -209,42 +209,25 @@
     </section>
   </div>
 </section>
-<section id="achievements" class="page subpage" data-title="My Achievements | Preet Shah">
- <div class="world-intro wrap"><p class="eyebrow"><span></span> THE SCARLET CATHEDRAL</p><h1 tabindex="-1">My <em>Achievements</em></h1><p class="world-description">Scholarships, internships, and professional certificates.</p></div>
+<section id="achievements" class="page subpage" data-title="Hall of Fame | Preet Shah">
+ <div class="world-intro wrap"><p class="eyebrow"><span></span> THE SCARLET CATHEDRAL</p><h1 tabindex="-1">Hall of <em>Fame</em></h1><p class="world-description">Scholarships, internships, and professional certificates.</p></div>
  <div class="world-content wrap">
-
-
-    <div class="achievement-container">
-      <div class="achievement-card">
-        <span class="achievement-type">Scholarship</span><h2>Reliance Foundation Undergraduate Scholar (Scholarship)</h2>
-      </div>
-
-      <div class="achievement-card">
-        <span class="achievement-type">Internship</span><h2>Cyber Security Internship at C-DAC Noida</h2>
-        <a href="https://drive.google.com/file/d/1U2C7nSPRKBTWvTCC5LWsKpwh7yaAKIMy/view" target="_blank" rel="noopener noreferrer" class="view-btn">View Certificate</a>
-      </div>
-
-      <div class="achievement-card">
-        <span class="achievement-type">Internship</span><h2>Python Django Internship at CreART Solution</h2>
-        <a href="https://drive.google.com/file/d/1U4NCEeo5B8f_yYClBonfZwj4hW82HdW-/view?pli=1" target="_blank" rel="noopener noreferrer" class="view-btn">View Certificate</a>
-      </div>
-
-      <div class="achievement-card">
-        <span class="achievement-type">Course</span><h2>Python Django Course from GeeksForGeeks</h2>
-        <a href="https://media.geeksforgeeks.org/courses/certificates/d62ca9f9fa870cc3d83cc310e804d182.pdf" target="_blank" rel="noopener noreferrer" class="view-btn">View Certificate</a>
-      </div>
-
-      <div class="achievement-card">
-        <span class="achievement-type">Course</span><h2>Product Management Course from GeeksForGeeks</h2>
-        <a href="https://media.geeksforgeeks.org/courses/certificates/7d27eabf3de445b0a9982ddcc9965c7c.pdf" target="_blank" rel="noopener noreferrer" class="view-btn">View Certificate</a>
-      </div>
-
-      <div class="achievement-card">
-        <span class="achievement-type">Course</span><h2>AWS Solution Architect Associate Course from GeeksForGeeks</h2>
-        <a href="https://media.geeksforgeeks.org/courses/certificates/5fcd4fd9405ee3273897c92686f7780e.pdf" target="_blank" rel="noopener noreferrer" class="view-btn">View Certificate</a>
-      </div>
-    </div>
+  <article class="hall-honor">
+   <img class="hall-crest" src="assets/hall-crest.webp" width="480" height="480" alt="">
+   <div class="hall-text"><p class="achievement-type">Scholarship</p><h2>Reliance Foundation Undergraduate Scholar</h2></div>
+  </article>
+  <div class="hall-groups">
+   <section class="hall-group"><h2>Internships</h2>
+    <article class="hall-card"><span class="hall-sigil" aria-hidden="true">◆</span><h3>Cyber Security Internship at C-DAC Noida</h3><a href="https://drive.google.com/file/d/1U2C7nSPRKBTWvTCC5LWsKpwh7yaAKIMy/view" target="_blank" rel="noopener noreferrer" class="view-btn" aria-label="View Certificate for Cyber Security Internship at C-DAC Noida">View Certificate</a></article>
+    <article class="hall-card"><span class="hall-sigil" aria-hidden="true">◆</span><h3>Python Django Internship at CreART Solution</h3><a href="https://drive.google.com/file/d/1U4NCEeo5B8f_yYClBonfZwj4hW82HdW-/view?pli=1" target="_blank" rel="noopener noreferrer" class="view-btn" aria-label="View Certificate for Python Django Internship at CreART Solution">View Certificate</a></article>
+   </section>
+   <section class="hall-group"><h2>Courses</h2>
+    <article class="hall-card"><span class="hall-sigil" aria-hidden="true">✧</span><h3>Python Django Course from GeeksForGeeks</h3><a href="https://media.geeksforgeeks.org/courses/certificates/d62ca9f9fa870cc3d83cc310e804d182.pdf" target="_blank" rel="noopener noreferrer" class="view-btn" aria-label="View Certificate for Python Django Course from GeeksForGeeks">View Certificate</a></article>
+    <article class="hall-card"><span class="hall-sigil" aria-hidden="true">✧</span><h3>Product Management Course from GeeksForGeeks</h3><a href="https://media.geeksforgeeks.org/courses/certificates/7d27eabf3de445b0a9982ddcc9965c7c.pdf" target="_blank" rel="noopener noreferrer" class="view-btn" aria-label="View Certificate for Product Management Course from GeeksForGeeks">View Certificate</a></article>
+    <article class="hall-card"><span class="hall-sigil" aria-hidden="true">✧</span><h3>AWS Solution Architect Associate Course from GeeksForGeeks</h3><a href="https://media.geeksforgeeks.org/courses/certificates/5fcd4fd9405ee3273897c92686f7780e.pdf" target="_blank" rel="noopener noreferrer" class="view-btn" aria-label="View Certificate for AWS Solution Architect Associate Course from GeeksForGeeks">View Certificate</a></article>
+   </section>
   </div>
+ </div>
 </section>
 <section id="thoughts" class="page subpage" data-title="My Thoughts | Preet Shah">
  <div class="world-intro wrap"><p class="eyebrow"><span></span> THE HOLLOW REALM</p><h1 tabindex="-1">My <em>Thoughts</em></h1><p class="world-description">What I’m learning about building software with AI.</p></div>
@@ -271,13 +254,13 @@
     <div class="contact-container">
       <div class="contact-card">
 
-        <h2>Email</h2>
+        <h2><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18v14H3z"/><path d="m3 6 9 7 9-7"/></svg></span>Email</h2>
         <a href="mailto:preetashah08@gmail.com">preetashah08@gmail.com</a><button type="button" class="button copy-email">Copy email</button><span class="copy-feedback" role="status"></span>
       </div>
 
       <div class="contact-card">
 
-        <h2>LinkedIn</h2>
+        <h2><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9v10m0-14v.1M10 19V9m0 4a4 4 0 0 1 8 0v6"/></svg></span>LinkedIn</h2>
         <a href="https://www.linkedin.com/in/preet-shah-a606742b1" target="_blank" rel="noopener noreferrer">
           linkedin.com/in/preet-shah-a606742b1
         </a>
@@ -285,7 +268,7 @@
 
       <div class="contact-card">
 
-        <h2>GitHub</h2>
+        <h2><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4 1-4-2-6-3m12 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.3-.4 6-1.6 6-6.3A4.8 4.8 0 0 0 18.7 6c.3-1 .3-2.2-.1-3.2 0 0-1.3-.4-3.6 1.3a12 12 0 0 0-6 0C6.7 2.4 5.4 2.8 5.4 2.8c-.4 1-.4 2.2-.1 3.2A4.8 4.8 0 0 0 4 9.2c0 4.7 2.7 5.9 6 6.3a3.4 3.4 0 0 0-1 2.6V22"/></svg></span>GitHub</h2>
         <a href="https://github.com/Preet-0" target="_blank" rel="noopener noreferrer">github.com/Preet-0</a>
       </div>
     </div>
