@@ -136,3 +136,30 @@ html[data-motion="off"] .arcade-stage[data-move="blast"] .stage-effects{width:10
  .hall-card .view-btn{grid-column:2;justify-self:start}
  .hall-card h3{font-size:1.34rem}
 }
+.top .developer-brand {
+  position: relative;
+  width: max-content;
+  padding: 1px 8px 7px 3px;
+  color: #fff0e7;
+  font: 900 clamp(1.55rem, 2.8vw, 2.85rem)/.87 var(--display);
+  font-style: italic;
+  letter-spacing: -.018em;
+  text-shadow: 0 0 20px #ff505734;
+}
+.developer-brand strong {
+  color: #ff6671;
+  font-weight: inherit;
+}
+.developer-brand::after {
+  content: "";
+  position: absolute;
+  inset: auto 3% 0 22%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #ff4d61 46%, #ff9b9c);
+  clip-path: polygon(3% 100%, 100% 0, 89% 100%);
+}
+.developer-brand:hover strong {color: #ff9b9c}
+@media (max-width: 820px) {
+  .top-inner>.navigation {margin-top: 41px}
+  .page {scroll-margin-top: 147px}
+}
