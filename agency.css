@@ -106,3 +106,57 @@ html[data-motion="off"] .mascot[data-pose="sit"]{display:block!important}
  .top-inner{min-height:105px}
  .top-inner>.navigation{align-self:end;margin-bottom:8px}
 }
+/* Typography and Dante’s idle performances */
+.world-intro h1 em,.section-heading h2 em{font-style:normal;color:var(--accent)}
+.world-intro h1{letter-spacing:-.027em}
+.section-heading h2{letter-spacing:.015em}
+.world-description,.lede{text-wrap:pretty}
+.navigation a{position:relative}
+.navigation a[aria-current]{background:linear-gradient(0deg,rgb(var(--rgb)/.18),rgb(var(--rgb)/.045));border-top-color:transparent;border-inline-color:rgb(var(--rgb)/.18)}
+.case-copy{gap:3px}
+.case-copy .case-label{letter-spacing:.15em;color:#e4befb}
+.case-copy h2{letter-spacing:.007em;text-wrap:balance}
+.case-copy p:not(.case-label){color:#e3d8df;text-wrap:pretty}
+.project-card{background:linear-gradient(160deg,#211825,#19141d)}
+.portal strong{text-wrap:balance}
+.mascot .encore{display:none;position:absolute;inset:0;background:url("assets/dante-encore.webp") 0 0 / 400% 100% no-repeat}
+.mascot[data-pose="sit"]:is([data-move="moonwalk"],[data-move="headphones"]) .sit{visibility:hidden}
+.mascot[data-pose="sit"][data-move="moonwalk"] .encore{
+  display:block;
+  animation:moonwalk-feet .31s steps(1,end) infinite,moonwalk-slide 1.55s ease-out both;
+}
+.mascot[data-pose="sit"][data-move="headphones"] .encore{
+  display:block;
+  background-position-x:66.6667%;
+  animation:headphone-bob .65s steps(1,end) infinite;
+}
+@keyframes moonwalk-feet{50%{background-position-x:33.3333%}}
+@keyframes moonwalk-slide{
+  0%{transform:translateY(3px) scaleX(var(--moon-direction))}
+  17%{transform:translateY(-5px) scaleX(var(--moon-direction))}
+  72%,84%{opacity:1}
+  84%,100%{transform:translate(calc(32px * var(--moon-direction)), -5px) scaleX(var(--moon-direction))}
+  100%{opacity:0}
+}
+@keyframes headphone-bob{
+  50%{background-position-x:100%;transform:translateY(-2px)}
+}
+@media(max-width:610px){
+ .case-copy h2{text-wrap:pretty}
+ .navigation a{min-height:38px}
+ .motion-toggle{height:37px;width:37px}
+}
+.mascot[data-pose="sit"][data-move="moonwalk"] .sit{
+  visibility:visible;
+  animation:return-to-seat 1.55s linear both;
+}
+.mascot[data-pose="sit"][data-move="headphones"]::after{
+  content:"♪";position:absolute;top:4%;right:4%;color:var(--accent);
+  font:700 1rem/1 system-ui;animation:music-note 1.25s ease-out infinite;
+}
+@keyframes return-to-seat{0%,84%{opacity:0}100%{opacity:1}}
+@keyframes music-note{
+  0%{opacity:0;transform:translateY(4px)}
+  30%{opacity:1}
+  100%{opacity:0;transform:translate(5px,-9px)}
+}

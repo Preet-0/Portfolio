@@ -21,6 +21,12 @@ let activeFlight;
 let sequence = 0;
 let idleTimer;
 let idleFinish;
+let nextMove = 0;
+const idleMoves = [
+  { name: "moonwalk", duration: 1550 },
+  { name: "headphones", duration: 2600 },
+  { name: "polishing", duration: 2400 }
+];
 let impactTimeout;
 
 function readRoute() {
@@ -54,6 +60,8 @@ function seatMascot() {
   }
   const width = mascot.offsetWidth;
   const y = Math.max(0, tab.top - mascot.offsetHeight + 11);
+  const direction = innerWidth - x > width / 2 + 42 ? 1 : -1;
+  mascot.style.setProperty("--moon-direction", direction);
   mascot.style.transform = 'translate(' + (x - width / 2) + 'px,' + y + 'px)';
 }
 
@@ -61,6 +69,7 @@ function cancelIdle() {
   clearTimeout(idleTimer);
   clearTimeout(idleFinish);
   delete mascot.dataset.polishing;
+  delete mascot.dataset.move;
 }
 
 function scheduleIdle() {
@@ -71,9 +80,12 @@ function scheduleIdle() {
       scheduleIdle();
       return;
     }
-    mascot.dataset.polishing = "";
-    idleFinish = setTimeout(scheduleIdle, 2400);
-  }, 5400);
+    const move = idleMoves[nextMove];
+    nextMove = (nextMove + 1) % idleMoves.length;
+    mascot.dataset.move = move.name;
+    if (move.name === "polishing") mascot.dataset.polishing = "";
+    idleFinish = setTimeout(scheduleIdle, move.duration);
+  }, 3900);
 }
 
 function updateMotion() {
