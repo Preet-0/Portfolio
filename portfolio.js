@@ -5,7 +5,10 @@ const backdrop = [...document.querySelectorAll(".backdrop")];
 const mascot = document.querySelector(".mascot");
 const impact = document.querySelector(".impact");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
-const recentActivity = ["sit", "spin", "polish", "sit"];
+const motionButton = document.querySelector(".motion-toggle");
+let manualPause = false;
+try { manualPause = localStorage.getItem("agency-motion") === "off"; } catch {}
+const reduceMotion = () => motion.matches || manualPause;
 const layerImages = [...pages.keys()].map(world => {
   const image = new Image();
   image.src = 'assets/' + world + '.webp';
@@ -16,7 +19,8 @@ let current = null;
 let visibleLayer = 0;
 let activeFlight;
 let sequence = 0;
-let activity = 0;
+let idleTimer;
+let idleFinish;
 let impactTimeout;
 
 function readRoute() {
@@ -36,10 +40,11 @@ function placeTabInView(link) {
 
 function seatMascot() {
   if (activeFlight) return;
-  if (current === "home" || motion.matches) {
+  if (current === "home") {
     delete mascot.dataset.pose;
     return;
   }
+  mascot.dataset.pose = "sit";
   const tab = navLinks.get(current).getBoundingClientRect();
   const bounds = navigation.getBoundingClientRect();
   const x = Math.min(bounds.right - mascot.offsetWidth / 2, Math.max(bounds.left + mascot.offsetWidth / 2, tab.left + tab.width / 2));
@@ -47,11 +52,41 @@ function seatMascot() {
     delete mascot.dataset.pose;
     return;
   }
-  mascot.dataset.pose = recentActivity[activity] === "polish" ? "polish" : "sit";
-  mascot.dataset.activity = recentActivity[activity];
   const width = mascot.offsetWidth;
-  const y = Math.max(0, tab.top - mascot.offsetHeight + 13);
+  const y = Math.max(0, tab.top - mascot.offsetHeight + 11);
   mascot.style.transform = 'translate(' + (x - width / 2) + 'px,' + y + 'px)';
+}
+
+function cancelIdle() {
+  clearTimeout(idleTimer);
+  clearTimeout(idleFinish);
+  delete mascot.dataset.polishing;
+}
+
+function scheduleIdle() {
+  cancelIdle();
+  if (current === "home" || activeFlight || document.hidden || reduceMotion()) return;
+  idleTimer = setTimeout(() => {
+    if (mascot.dataset.pose !== "sit") {
+      scheduleIdle();
+      return;
+    }
+    mascot.dataset.polishing = "";
+    idleFinish = setTimeout(scheduleIdle, 2400);
+  }, 5400);
+}
+
+function updateMotion() {
+  const paused = reduceMotion();
+  document.documentElement.dataset.motion = paused ? "off" : "on";
+  motionButton.disabled = motion.matches;
+  motionButton.setAttribute("aria-pressed", String(paused));
+  const label = motion.matches ? "Animations paused by device settings" : "Pause animations";
+  motionButton.setAttribute("aria-label", label);
+  motionButton.title = motion.matches ? label : paused ? "Resume animations" : label;
+  motionButton.firstElementChild.textContent = paused ? "▶" : "Ⅱ";
+  if (activeFlight && paused) flyTo(readRoute());
+  else scheduleIdle();
 }
 
 function showWorld(world, focus) {
@@ -77,24 +112,26 @@ function showWorld(world, focus) {
   window.scrollTo(0, 0);
   placeTabInView(navLinks.get(world));
   if (focus) page.querySelector("h1").focus({ preventScroll: true });
-  activity = 0;
   seatMascot();
+  scheduleIdle();
 }
 
 async function flyTo(world, clicked) {
   const token = ++sequence;
+  cancelIdle();
+  const inFlightOrigin = activeFlight ? mascot.getBoundingClientRect() : null;
   activeFlight?.cancel();
   activeFlight = null;
   clearTimeout(impactTimeout);
   delete impact.dataset.hit;
-  if (motion.matches) {
+  if (reduceMotion()) {
     delete document.body.dataset.flight;
     showWorld(world, true);
     return;
   }
 
   const source = current === "home" ? document.querySelector(".hero-dante") : mascot;
-  const origin = source.getBoundingClientRect();
+  const origin = inFlightOrigin || source.getBoundingClientRect();
   const navTarget = navLinks.get(world);
   placeTabInView(navTarget);
   const candidate = clicked?.getBoundingClientRect();
@@ -102,11 +139,10 @@ async function flyTo(world, clicked) {
   const usesNav = !clicked || navigation.contains(clicked) || clicked.classList.contains("brand");
   const target = !usesNav && candidate.top >= navRect.bottom && candidate.bottom <= innerHeight ? candidate : navRect;
   mascot.dataset.pose = "trigger";
-  delete mascot.dataset.activity;
   document.body.dataset.flight = "";
   const width = mascot.offsetWidth;
   const startX = origin.width ? origin.left + origin.width / 2 : innerWidth / 2;
-  const startY = origin.width ? Math.min(innerHeight - 36, origin.top + origin.height / 2) : 120;
+  const startY = origin.width ? Math.max(44, Math.min(innerHeight - 36, origin.top + origin.height / 2)) : 120;
   const targetX = target.left + target.width / 2;
   const targetY = target.top + target.height / 2;
   const direction = targetX > startX ? 1 : -1;
@@ -128,10 +164,18 @@ async function flyTo(world, clicked) {
   activeFlight.cancel();
   activeFlight = null;
   impact.style.transform = 'translate(' + targetX + 'px,' + targetY + 'px)';
+  impact.dataset.world = world;
   impact.dataset.hit = "";
   impactTimeout = setTimeout(() => delete impact.dataset.hit, 550);
   delete document.body.dataset.flight;
   showWorld(world, true);
+  if (world !== "home" && !reduceMotion()) {
+    mascot.querySelector(".sit").animate([
+      { transform: "translateY(-7px)" },
+      { transform: "translateY(1px)", offset: .65 },
+      { transform: "translateY(0)" }
+    ], { duration: 220, easing: "ease-out" });
+  }
 }
 
 function syncRoute() {
@@ -156,13 +200,12 @@ window.addEventListener("popstate", syncRoute);
 window.addEventListener("hashchange", syncRoute);
 window.addEventListener("resize", seatMascot);
 navigation.addEventListener("scroll", seatMascot, { passive: true });
-motion.addEventListener("change", () => {
-  if (activeFlight) flyTo(readRoute());
-  else seatMascot();
+motion.addEventListener("change", updateMotion);
+document.addEventListener("visibilitychange", scheduleIdle);
+motionButton.addEventListener("click", () => {
+  manualPause = !manualPause;
+  try { localStorage.setItem("agency-motion", manualPause ? "off" : "on"); } catch {}
+  updateMotion();
 });
-setInterval(() => {
-  if (document.hidden || activeFlight || current === "home" || motion.matches) return;
-  activity = (activity + 1) % recentActivity.length;
-  seatMascot();
-}, 3100);
 showWorld(readRoute(), false);
+updateMotion();

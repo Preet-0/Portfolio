@@ -86,16 +86,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding-block:2
 .mascot{width:68px;height:68px;display:none;filter:drop-shadow(0 2px 4px #000)}
 .mascot[data-pose]{display:block}
 .mascot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}
-.mascot[data-pose="trigger"] .trigger,.mascot[data-pose="sit"] .sit,.mascot[data-pose="polish"] .polish{display:block}
 .mascot[data-pose="sit"] .sit{animation:breathe 3s ease infinite}
-.mascot[data-pose="polish"] .polish{animation:polish .75s ease-in-out infinite}
-@keyframes polish{50%{transform:translateX(3px) rotate(4deg)}}
-.sword,.shine{display:none;position:absolute}
-.mascot[data-activity="spin"] .sword{display:block;width:32px;height:3px;top:41%;left:8%;border-radius:100% 0 0 100%;background:#fff;box-shadow:0 0 8px var(--accent);transform-origin:85% center;animation:spin .68s ease-in-out infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.mascot[data-pose="polish"] .shine{display:block;top:72%;left:16%;color:#fff;animation:shine .75s ease infinite}
-.shine:before{content:"✦"}
-@keyframes shine{0%,100%{opacity:.1;transform:scale(.5)}45%{opacity:1;transform:scale(1.2)}}
 .impact i{position:absolute;opacity:0;width:175px;height:5px;border-radius:100%;background:#fff;box-shadow:0 0 10px 3px var(--accent),0 0 34px 4px var(--accent);translate:-50% -50%;rotate:-25deg}
 .impact i+i{rotate:17deg;width:128px;height:2px}
 .impact[data-hit] i{animation:slash .48s cubic-bezier(.15,.7,.2,1) both}

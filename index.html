@@ -5,41 +5,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Preet Shah’s projects, skills, and academic journey in a Devil May Cry anime-inspired fan portfolio.">
 <meta name="theme-color" content="#0c0a0e">
-<title>Preet Shah | Portfolio</title>
+<title>Preet Shah | The Agency</title>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="style.css">
-<script src="portfolio.js" defer></script>
+<link rel="stylesheet" href="style.css?v=agency">
+<link rel="stylesheet" href="agency.css">
+<link rel="preload" as="image" href="assets/dante-idle.webp">
+<script src="portfolio.js?v=agency" defer></script>
 </head>
 <body data-world="home">
 <a class="skip" href="#content">Skip to content</a>
 <div class="backdrops" aria-hidden="true"><div class="backdrop show"></div><div class="backdrop"></div></div>
 <header class="top">
  <div class="top-inner wrap">
-  <a class="brand" href="#home" data-route="home"><span aria-hidden="true">✦</span> PREET<small> / PORTFOLIO</small></a>
+  <a class="brand" href="#home" data-route="home"><span aria-hidden="true">✦</span> PREET SHAH<small> / THE AGENCY</small></a>
   <nav class="navigation" aria-label="Portfolio"><a href="#home" data-route="home">Home</a><a href="#skills" data-route="skills">Skills</a><a href="#projects" data-route="projects">Projects</a><a href="#grades" data-route="grades">Grades</a><a href="#achievements" data-route="achievements">Achievements</a><a href="#thoughts" data-route="thoughts">Thoughts</a><a href="#contact" data-route="contact">Contact</a></nav>
+  <button class="motion-toggle" type="button" aria-pressed="false" title="Pause animations" aria-label="Pause animations"><span aria-hidden="true">Ⅱ</span></button>
  </div>
 </header>
 <main id="content" tabindex="-1">
-<section id="home" class="page home" data-title="Preet Shah | Portfolio">
+<section id="home" class="page home" data-title="Preet Shah | The Agency">
  <div class="hero wrap">
   <div class="hero-copy">
    <p class="eyebrow"><span></span> DEVIL MAY CRY FAN PORTFOLIO</p>
-   <h1 tabindex="-1">PREET <em>SHAH</em></h1>
-   <p class="lede">I build web apps and deploy them to the cloud. Welcome to my portfolio.</p>
+   <h1 tabindex="-1">PREET<br><em>SHAH</em></h1>
+   <p class="lede">I build web apps, automate tedious work, and deploy projects to the cloud.</p>
    <div class="actions"><a class="button primary" href="#projects" data-route="projects">Explore projects</a><a class="button" href="#contact" data-route="contact">Get in touch</a></div>
   </div>
   <div class="hero-visual">
-   <figure class="portrait"><div class="photo-matte"><img id="portrait" src="assets/preet.webp" alt="Preet Shah" width="779" height="1100"></div><figcaption><span>PREET SHAH</span><span>THE AGENCY</span></figcaption></figure>
+   <div class="eclipse" aria-hidden="true"></div>
+   <figure class="portrait"><div class="photo-matte"><img id="portrait" src="assets/preet.webp" alt="Preet Shah" width="779" height="1100"></div><figcaption><span>PREET SHAH</span><span>DEVELOPER</span></figcaption></figure>
    <span class="hero-dante" aria-hidden="true"><img src="assets/dante-lean.webp" alt=""></span>
   </div>
  </div>
+ <section class="selected">
+  <div class="wrap">
+   <div class="section-heading"><h2>Featured projects</h2><span aria-hidden="true"></span><a class="button" href="#projects" data-route="projects">All projects</a></div>
+    <div class="project-container">
+
+      <article class="project-card" data-skin="projects"><div class="case-art"><img src="assets/case-chatbot.webp" alt="" loading="lazy" width="960" height="360"></div><div class="case-copy"><p class="case-label">AI navigation</p>
+        <h2>Complex Website Navigation Chatbot</h2>
+        <p>
+          This chatbot acts as an intelligent website navigator — users can type queries like
+          <em>“Show me scholarship details”</em> or <em>“Take me to the exam page”</em>, and the chatbot guides them accordingly.
+        </p>
+        <div class="project-links">
+          <a href="https://ai-website-navigator-chatbot-1.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn">Prototype</a>
+          <a href="https://github.com/Preet-0/ai-website-navigator-chatbot" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+        </div>
+      </div></article>
+
+
+      <article class="project-card" data-skin="projects"><div class="case-art"><img src="assets/case-watcher.webp" alt="" loading="lazy" width="960" height="360"></div><div class="case-copy"><p class="case-label">Web automation</p>
+        <h2>Personalized Update System</h2>
+        <p>
+          A prototype of a web scraper that scans websites and alerts users via email whenever any new changes occur —
+          providing real-time updates in the format one desires.
+        </p>
+        <div class="project-links">
+          <a href="https://youtu.be/izAbBIDiqUU?si=gF5iC3_EIjN_6QKb" target="_blank" rel="noopener noreferrer" class="btn">Video</a>
+          <a href="https://github.com/Preet-0/Web-Scraper" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+        </div>
+      </div></article>
+
+
+      <article class="project-card" data-skin="projects"><div class="case-art"><img src="assets/case-career.webp" alt="" loading="lazy" width="960" height="360"></div><div class="case-copy"><p class="case-label">MERN stack</p>
+        <h2>Career Guidance</h2>
+        <p>
+          A simple MERN project designed to help users explore career options and understand
+          available paths based on their goals and dreams.
+        </p>
+        <div class="project-links">
+          <a href="https://career-guidance-eight.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn">Prototype</a>
+          <a href="https://github.com/Preet-0/Career-Guidance" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+        </div>
+      </div></article>
+    </div>
+  </div>
+ </section>
  <div class="worlds wrap">
-  <div class="section-heading"><h2>Choose a world</h2><span aria-hidden="true"></span></div>
-  <div class="portals"><a class="portal" href="#skills" data-route="skills" data-skin="skills"><span class="sigil" aria-hidden="true">⟡</span><span><strong>Skills</strong><small>The Arsenal</small></span></a><a class="portal" href="#projects" data-route="projects" data-skin="projects"><span class="sigil" aria-hidden="true">▧</span><span><strong>Projects</strong><small>Demon City</small></span></a><a class="portal" href="#grades" data-route="grades" data-skin="grades"><span class="sigil" aria-hidden="true">◇</span><span><strong>Grades</strong><small>Frozen Sanctum</small></span></a><a class="portal" href="#achievements" data-route="achievements" data-skin="achievements"><span class="sigil" aria-hidden="true">✦</span><span><strong>Achievements</strong><small>The Scarlet Cathedral</small></span></a><a class="portal" href="#thoughts" data-route="thoughts" data-skin="thoughts"><span class="sigil" aria-hidden="true">◌</span><span><strong>Thoughts</strong><small>The Hollow Realm</small></span></a><a class="portal" href="#contact" data-route="contact" data-skin="contact"><span class="sigil" aria-hidden="true">✉</span><span><strong>Contact</strong><small>The Last Safehouse</small></span></a></div>
+  <div class="section-heading"><h2>World map</h2><span aria-hidden="true"></span></div>
+  <div class="portals"><a class="portal" href="#skills" data-route="skills" data-skin="skills"><span class="sigil" aria-hidden="true">⟡</span><span><small>Skills</small><strong>The Arsenal</strong></span></a><a class="portal" href="#projects" data-route="projects" data-skin="projects"><span class="sigil" aria-hidden="true">▧</span><span><small>Projects</small><strong>Demon City</strong></span></a><a class="portal" href="#grades" data-route="grades" data-skin="grades"><span class="sigil" aria-hidden="true">◇</span><span><small>Grades</small><strong>Frozen Sanctum</strong></span></a><a class="portal" href="#achievements" data-route="achievements" data-skin="achievements"><span class="sigil" aria-hidden="true">✦</span><span><small>Achievements</small><strong>The Scarlet Cathedral</strong></span></a><a class="portal" href="#thoughts" data-route="thoughts" data-skin="thoughts"><span class="sigil" aria-hidden="true">◌</span><span><small>Thoughts</small><strong>The Hollow Realm</strong></span></a><a class="portal" href="#contact" data-route="contact" data-skin="contact"><span class="sigil" aria-hidden="true">✉</span><span><small>Contact</small><strong>The Last Safehouse</strong></span></a></div>
  </div>
 </section>
 <section id="skills" class="page subpage" data-title="My Skills | Preet Shah">
- <div class="world-intro wrap"><p class="eyebrow"><span></span> THE ARSENAL</p><h1 tabindex="-1">My Skills</h1></div>
+ <div class="world-intro wrap"><p class="eyebrow"><span></span> THE ARSENAL</p><h1 tabindex="-1">My Skills</h1><p class="world-description">The languages, frameworks, and tools I use to build and deploy.</p></div>
  <div class="world-content wrap"><div class="skills-grid">
     <div class="skill-card">
       <h2>Programming Languages</h2>
@@ -78,13 +127,13 @@
   </div></div>
 </section>
 <section id="projects" class="page subpage" data-title="My Projects | Preet Shah">
- <div class="world-intro wrap"><p class="eyebrow"><span></span> DEMON CITY</p><h1 tabindex="-1">My Projects</h1></div>
+ <div class="world-intro wrap"><p class="eyebrow"><span></span> DEMON CITY</p><h1 tabindex="-1">My Projects</h1><p class="world-description">Prototypes in site navigation, web automation, and career exploration.</p></div>
  <div class="world-content wrap">
 
 
     <div class="project-container">
 
-      <div class="project-card">
+      <article class="project-card"><div class="case-art"><img src="assets/case-chatbot.webp" alt="" loading="lazy" width="960" height="360"></div><div class="case-copy"><p class="case-label">AI navigation</p>
         <h2>Complex Website Navigation Chatbot</h2>
         <p>
           This chatbot acts as an intelligent website navigator — users can type queries like
@@ -94,10 +143,10 @@
           <a href="https://ai-website-navigator-chatbot-1.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn">Prototype</a>
           <a href="https://github.com/Preet-0/ai-website-navigator-chatbot" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
         </div>
-      </div>
+      </div></article>
 
 
-      <div class="project-card">
+      <article class="project-card"><div class="case-art"><img src="assets/case-watcher.webp" alt="" loading="lazy" width="960" height="360"></div><div class="case-copy"><p class="case-label">Web automation</p>
         <h2>Personalized Update System</h2>
         <p>
           A prototype of a web scraper that scans websites and alerts users via email whenever any new changes occur —
@@ -107,10 +156,10 @@
           <a href="https://youtu.be/izAbBIDiqUU?si=gF5iC3_EIjN_6QKb" target="_blank" rel="noopener noreferrer" class="btn">Video</a>
           <a href="https://github.com/Preet-0/Web-Scraper" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
         </div>
-      </div>
+      </div></article>
 
 
-      <div class="project-card">
+      <article class="project-card"><div class="case-art"><img src="assets/case-career.webp" alt="" loading="lazy" width="960" height="360"></div><div class="case-copy"><p class="case-label">MERN stack</p>
         <h2>Career Guidance</h2>
         <p>
           A simple MERN project designed to help users explore career options and understand
@@ -120,12 +169,12 @@
           <a href="https://career-guidance-eight.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn">Prototype</a>
           <a href="https://github.com/Preet-0/Career-Guidance" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
         </div>
-      </div>
+      </div></article>
     </div>
   </div>
 </section>
 <section id="grades" class="page subpage" data-title="My Academic Journey | Preet Shah">
- <div class="world-intro wrap"><p class="eyebrow"><span></span> FROZEN SANCTUM</p><h1 tabindex="-1">My Academic Journey</h1></div>
+ <div class="world-intro wrap"><p class="eyebrow"><span></span> FROZEN SANCTUM</p><h1 tabindex="-1">My Academic Journey</h1><p class="world-description">School results and semester grades from my engineering studies.</p></div>
  <div class="world-content wrap">
     <section class="grades-section">
 
@@ -177,7 +226,7 @@
   </div>
 </section>
 <section id="achievements" class="page subpage" data-title="My Achievements | Preet Shah">
- <div class="world-intro wrap"><p class="eyebrow"><span></span> THE SCARLET CATHEDRAL</p><h1 tabindex="-1">My Achievements</h1></div>
+ <div class="world-intro wrap"><p class="eyebrow"><span></span> THE SCARLET CATHEDRAL</p><h1 tabindex="-1">My Achievements</h1><p class="world-description">Scholarships, internships, and professional certificates.</p></div>
  <div class="world-content wrap">
 
 
@@ -214,7 +263,7 @@
   </div>
 </section>
 <section id="thoughts" class="page subpage" data-title="My Thoughts | Preet Shah">
- <div class="world-intro wrap"><p class="eyebrow"><span></span> THE HOLLOW REALM</p><h1 tabindex="-1">My Thoughts</h1></div>
+ <div class="world-intro wrap"><p class="eyebrow"><span></span> THE HOLLOW REALM</p><h1 tabindex="-1">My Thoughts</h1><p class="world-description">What I’m learning about building software with AI.</p></div>
  <div class="world-content wrap">
 
 
@@ -230,7 +279,7 @@
   </div>
 </section>
 <section id="contact" class="page subpage" data-title="Let’s Connect | Preet Shah">
- <div class="world-intro wrap"><p class="eyebrow"><span></span> THE LAST SAFEHOUSE</p><h1 tabindex="-1">Let’s Connect</h1></div>
+ <div class="world-intro wrap"><p class="eyebrow"><span></span> THE LAST SAFEHOUSE</p><h1 tabindex="-1">Let’s Connect</h1><p class="world-description">Get in touch about internships, projects, and collaborations.</p></div>
  <div class="world-content wrap">
 
     <p class="contact-intro">
@@ -260,13 +309,11 @@
     </div>
   </div>
 </section></main>
-<footer><div class="wrap"><span>© Preet Shah</span><span>Devil May Cry fan project</span></div></footer>
+<footer><div class="wrap"><a class="brand" href="#home" data-route="home"><span aria-hidden="true">✦</span> PREET SHAH</a><span>Devil May Cry fan portfolio</span><a href="https://github.com/Preet-0">GitHub</a></div></footer>
 <div class="mascot" aria-hidden="true">
  <img class="trigger" src="assets/dante-trigger.webp" alt="">
- <img class="sit" src="assets/dante-sit.webp" alt="">
- <img class="polish" src="assets/dante-polish.webp" alt="">
- <i class="sword"></i><i class="shine"></i>
+ <span class="sit"></span><i class="glint"></i>
 </div>
-<div class="impact" aria-hidden="true"><i></i><i></i></div>
+<div class="impact" aria-hidden="true"><i></i><i></i><span></span></div>
 </body>
 </html>
