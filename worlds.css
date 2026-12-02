@@ -2,21 +2,6 @@
 .subpage .world-intro{isolation:isolate;position:relative}
 .subpage .world-intro::before{content:"";position:absolute;z-index:-1;right:0;top:28%;width:min(22vw,260px);height:55%;border:1px solid rgb(var(--rgb)/.23);border-left:none;clip-path:polygon(0 0,100% 0,100% 100%,28% 100%);background:repeating-linear-gradient(137deg,transparent 0 13px,rgb(var(--rgb)/.10) 13px 14px);pointer-events:none}
 .subpage .world-intro .eyebrow{width:max-content;max-width:100%;border-bottom:1px solid rgb(var(--rgb)/.30);padding-bottom:7px}
-#skills .world-content{display:grid;grid-template-columns:minmax(220px,.65fr) minmax(0,1.35fr);gap:26px}
-.world-field{align-self:start;padding:27px 25px 130px;border:1px solid #ff895662;border-top:3px solid var(--accent);background:linear-gradient(180deg,#160d12f4 8%,#1d1115a8 64%,#130c11b3),var(--world) 78% center/cover}
-.world-field h2{color:var(--accent);font-size:2.4rem;margin:0 0 11px}
-.world-field p{max-width:245px}
-#skills .skills-grid{display:grid;grid-template-columns:1fr;gap:8px}
-#skills .skill-card{padding:0;min-height:auto;border:1px solid #ff89564c;box-shadow:none;background:#1c151df2}
-#skills .skill-card[open]{border-inline-start:3px solid var(--accent)}
-.skill-card summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:30px 1fr 14px;align-items:center;gap:12px;padding:15px 17px;font:750 1.44rem/1.1 var(--display);text-transform:uppercase}
-.skill-card summary::-webkit-details-marker{display:none}
-.skill-card summary span{font:500 1.37rem/1 system-ui;color:var(--accent)}
-.skill-card summary i{display:grid;place-items:center;color:var(--accent);font-style:normal}
-.skill-card summary i::before{content:"+"}
-.skill-card[open] summary i::before{content:"−"}
-.skill-card summary:hover{background:#ff89561a}
-.skill-card p{padding:0 19px 15px 59px}
 #projects .project-container{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 #projects .project-card:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);min-height:310px}
 #projects .project-card:first-child .case-art{aspect-ratio:auto;border-bottom:none;border-right:1px solid #f3c4ff36}
@@ -79,7 +64,6 @@
 @keyframes arcade-shot{0%{opacity:0;transform:scale(.25)}24%{opacity:1}100%{opacity:0;transform:translateX(115px) scaleX(1.8)}}
 html[data-motion="off"] .arcade-stage[data-move="blast"] .stage-effects{width:10px;height:10px;border-radius:50%;box-shadow:0 0 9px 2px currentColor}
 @media(max-width:700px){
- #skills .world-content{grid-template-columns:1fr;gap:12px}.world-field{padding:16px 20px}.world-field p{max-width:100%;margin-bottom:0}
  #projects .project-card:first-child{grid-template-columns:1fr;min-height:0}.case-art,#projects .project-card:first-child .case-art{aspect-ratio:2.3;border-right:0}
  #achievements .achievement-card{grid-template-columns:1fr auto;gap:7px 13px}.achievement-type{grid-column:1/-1}
  .subpage .world-intro::before{opacity:.37}
@@ -94,3 +78,27 @@ html[data-motion="off"] .arcade-stage[data-move="blast"] .stage-effects{width:10
 .hero-dante.dante-control{animation:none}
 .hero-dante.dante-control img{animation:breathe 4s ease-in-out infinite;transform-origin:45% 88%}
 .page{scroll-margin-top:126px}
+/* Arsenal weapon-select cards */
+.loadout{overflow:hidden;border:1px solid #ff89565e;background:#161018f2;box-shadow:0 18px 48px #09050891}
+.loadout-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 24px;border-bottom:1px solid #ff895642}
+.loadout-head h2{margin:0 0 3px;font-size:2.25rem;color:var(--accent)}
+.loadout-head p{margin:0;font-size:.91rem}
+.loadout-controls{display:flex;align-items:center;gap:10px;flex:none}
+.loadout-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #ff89568a;background:#291921;color:var(--accent);font:700 2.3rem/.7 var(--display);cursor:pointer;padding:0 0 4px}
+.loadout-controls button:hover{background:var(--accent);color:#171018}
+.loadout-controls button:disabled{opacity:.36;cursor:default;background:#291921;color:var(--accent)}
+.loadout-controls output{min-width:7ch;text-align:center;color:var(--accent);font:600 .76rem var(--mono)}
+.skill-track{--card-width:72%;--card-edge:14%;position:relative;display:flex;gap:13px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#a95542 #160e16;overscroll-behavior-x:contain;padding-block:17px 21px}
+.skill-track:focus-visible{outline-offset:-3px}
+#skills .skill-track .skill-card{display:grid;align-content:center;justify-items:center;text-align:center;flex:0 0 var(--card-width);min-width:0;min-height:270px;gap:18px;padding:20px;scroll-snap-align:center;border:1px solid #ff89564f;border-top:2px solid #ff895673;background:radial-gradient(ellipse at 50% 22%,#68301972,transparent 62%),linear-gradient(0deg,#1b121b 21%,#28172592),var(--world) 50% 45%/cover;opacity:.57;transition:opacity .23s,border-color .23s}
+#skills .skill-track .skill-card:is([aria-current="true"],:first-child):not([aria-current="false"]){opacity:1;border-color:var(--accent)}
+.skill-track .skill-card:first-child{margin-inline-start:var(--card-edge)}
+.skill-track .skill-card:last-child{margin-inline-end:var(--card-edge)}
+.skill-emblem{display:grid;place-items:center;width:82px;aspect-ratio:1;color:var(--accent);font:600 2.75rem/1 system-ui;border:1px solid #ff8956a3;background:#24131dcf;box-shadow:0 0 25px #ff774832;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px)}
+#skills .skill-card h3{font-size:clamp(1.54rem,3vw,2.7rem);margin:0 0 9px}
+#skills .skill-card p{max-width:50ch;margin:0;color:#f5e2e5}
+@media(max-width:600px){
+ .loadout-head{padding:13px;gap:8px;align-items:start;flex-wrap:wrap}.loadout-head h2{font-size:1.9rem}.loadout-head p{font-size:.83rem}.loadout-controls{gap:6px}
+ .skill-track{--card-width:84%;--card-edge:8%;gap:9px;padding-block:12px 16px}
+ #skills .skill-track .skill-card{min-height:245px;padding:13px;gap:12px}.skill-emblem{width:66px;font-size:2.1rem}
+}

@@ -9,11 +9,12 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="style.css?v=arcade">
 <link rel="stylesheet" href="agency.css?v=arcade">
-<link rel="stylesheet" href="worlds.css?v=academic">
+<link rel="stylesheet" href="worlds.css?v=loadout">
 <link rel="preload" as="image" href="assets/dante-idle.webp">
 <link rel="preload" as="image" href="assets/dante-encore.webp">
 <script src="portfolio.js?v=arcade" defer></script>
 <script src="arcade.js" defer></script>
+<script src="loadout.js" defer></script>
 </head>
 <body data-world="home">
 <a class="skip" href="#content">Skip to content</a>
@@ -91,21 +92,22 @@
 </section>
 <section id="skills" class="page subpage" data-title="My Skills | Preet Shah">
  <div class="world-intro wrap"><p class="eyebrow"><span></span> THE ARSENAL</p><h1 tabindex="-1">My <em>Skills</em></h1><p class="world-description">The languages, frameworks, and tools I use to build and deploy.</p></div>
- <div class="world-content wrap"><aside class="world-field"><h2>Loadout</h2><p>Choose a skill to inspect the tools and techniques in that area.</p></aside><div class="skills-grid">
-    <details class="skill-card" open><summary><span aria-hidden="true">⌘</span>Programming Languages<i aria-hidden="true"></i></summary><p>C Language, Java, Python, Object-Oriented Programming (OOP)</p></details>
-
-    <details class="skill-card"><summary><span aria-hidden="true">◇</span>Web Development<i aria-hidden="true"></i></summary><p>Django, MERN Stack (MongoDB, Express, React, Node.js)</p></details>
-
-    <details class="skill-card"><summary><span aria-hidden="true">☁</span>Cloud Technologies<i aria-hidden="true"></i></summary><p>AWS Cloud Services, EC2, S3, Lambda, Cloud Architecture Design</p></details>
-
-    <details class="skill-card"><summary><span aria-hidden="true">▤</span>Database Management<i aria-hidden="true"></i></summary><p>MySQL, MongoDB, Database Optimization & Query Handling</p></details>
-
-    <details class="skill-card"><summary><span aria-hidden="true">✦</span>Product & Project Management<i aria-hidden="true"></i></summary><p>Product Management, Leadership, Design Thinking, Agile Coordination</p></details>
-
-    <details class="skill-card"><summary><span aria-hidden="true">◎</span>Soft & Technical Skills<i aria-hidden="true"></i></summary><p>Leadership, Problem Solving, Creative Designing, Communication</p></details>
-
-    <details class="skill-card"><summary><span aria-hidden="true">⛨</span>Cyber Security Basics<i aria-hidden="true"></i></summary><p>Network Security Awareness, Ethical Hacking Fundamentals, Secure Coding</p></details>
-  </div></div>
+ <div class="world-content wrap">
+  <section class="loadout" aria-labelledby="loadout-title">
+   <div class="loadout-head"><div><h2 id="loadout-title">Loadout</h2><p id="loadout-help">Swipe or use the arrows to browse your skills.</p></div>
+    <div class="loadout-controls" hidden><button type="button" data-skill-step="-1" aria-label="Previous skill" aria-controls="skill-track">‹</button><output aria-live="polite">01 / 07</output><button type="button" data-skill-step="1" aria-label="Next skill" aria-controls="skill-track">›</button></div>
+   </div>
+   <div id="skill-track" class="skill-track" tabindex="0" aria-label="Skill cards" aria-describedby="loadout-help">
+    <article class="skill-card"><span class="skill-emblem" aria-hidden="true">⌘</span><div><h3>Programming Languages</h3><p>C Language, Java, Python, Object-Oriented Programming (OOP)</p></div></article>
+    <article class="skill-card"><span class="skill-emblem" aria-hidden="true">◇</span><div><h3>Web Development</h3><p>Django, MERN Stack (MongoDB, Express, React, Node.js)</p></div></article>
+    <article class="skill-card"><span class="skill-emblem" aria-hidden="true">☁</span><div><h3>Cloud Technologies</h3><p>AWS Cloud Services, EC2, S3, Lambda, Cloud Architecture Design</p></div></article>
+    <article class="skill-card"><span class="skill-emblem" aria-hidden="true">▤</span><div><h3>Database Management</h3><p>MySQL, MongoDB, Database Optimization & Query Handling</p></div></article>
+    <article class="skill-card"><span class="skill-emblem" aria-hidden="true">✦</span><div><h3>Product & Project Management</h3><p>Product Management, Leadership, Design Thinking, Agile Coordination</p></div></article>
+    <article class="skill-card"><span class="skill-emblem" aria-hidden="true">◎</span><div><h3>Soft & Technical Skills</h3><p>Leadership, Problem Solving, Creative Designing, Communication</p></div></article>
+    <article class="skill-card"><span class="skill-emblem" aria-hidden="true">⛨</span><div><h3>Cyber Security Basics</h3><p>Network Security Awareness, Ethical Hacking Fundamentals, Secure Coding</p></div></article>
+   </div>
+  </section>
+ </div>
 </section>
 <section id="projects" class="page subpage" data-title="My Projects | Preet Shah">
  <div class="world-intro wrap"><p class="eyebrow"><span></span> DEMON CITY</p><h1 tabindex="-1">My <em>Projects</em></h1><p class="world-description">Projects in expense tracking, web automation, and career exploration.</p></div>
