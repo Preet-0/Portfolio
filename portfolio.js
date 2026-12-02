@@ -74,7 +74,7 @@ function cancelIdle() {
 
 function scheduleIdle() {
   cancelIdle();
-  if (current === "home" || activeFlight || document.hidden || reduceMotion()) return;
+  if (current === "home" || activeFlight || document.hidden || reduceMotion() || !document.querySelector("#dante-arcade").hidden) return;
   idleTimer = setTimeout(() => {
     if (mascot.dataset.pose !== "sit") {
       scheduleIdle();
@@ -214,6 +214,7 @@ window.addEventListener("resize", seatMascot);
 navigation.addEventListener("scroll", seatMascot, { passive: true });
 motion.addEventListener("change", updateMotion);
 document.addEventListener("visibilitychange", scheduleIdle);
+document.addEventListener("arcade-state", scheduleIdle);
 motionButton.addEventListener("click", () => {
   manualPause = !manualPause;
   try { localStorage.setItem("agency-motion", manualPause ? "off" : "on"); } catch {}
