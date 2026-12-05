@@ -190,3 +190,32 @@ html[data-motion="off"] .arcade-stage[data-move="blast"] .stage-effects{width:10
 .portal small{display:flex;align-items:center;gap:7px;margin:6px 0 0}
 .portal small .sigil{display:grid;place-items:center;flex:0 0 1.15em;align-self:center;line-height:1;font-size:1.1rem}
 .portal small span:last-child{text-wrap:balance}
+
+/* Forge stage for the skill carousel */
+#skills .skill-track .skill-card{
+  position:relative;isolation:isolate;overflow:hidden;align-content:start;
+  min-height:clamp(305px,31vw,395px);padding:clamp(22px,4vw,43px) 16px 102px;
+  background:linear-gradient(180deg,#160e16db,#1f1219af 51%,#110c14 95%),var(--world) center 52%/cover;
+}
+.forge-skill{position:relative;z-index:1;display:grid;justify-items:center;gap:15px;width:100%;max-width:560px;padding:15px 11px 17px;background:radial-gradient(ellipse,#1a101beb 15%,#1a101b98 52%,transparent 73%)}
+.forge-skill .skill-emblem{border:1px solid #ffb077b8;background:linear-gradient(150deg,#4b272b,#21131f 63%);color:#ffb77c;text-shadow:0 0 12px #ff66366d}
+.forge-stage{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.32;transition:opacity .3s}
+.forge-stage::before{content:"";position:absolute;inset:auto 0 0;height:55%;background:radial-gradient(ellipse at 50% 91%,#ff692452 0%,#b93b2424 37%,transparent 68%)}
+.forge-ring{position:absolute;left:50%;bottom:14px;width:min(70%,460px);height:65px;translate:-50% 0;border-radius:50%;background:radial-gradient(ellipse,#53212d15 0%,#ce492c25 52%,#dc50265c 64%,transparent 73%);border:1px solid #ff9859d6;box-shadow:0 0 18px #ff6a36b0,inset 0 0 18px #ff8a407d}
+.forge-ring::before{content:"";position:absolute;inset:3px 5px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffefad 0deg,#ff9a36 14deg,#8f231d 23deg,#ff4c27 31deg,#ffc760 47deg,#ffefad 60deg);mask-image:radial-gradient(ellipse closest-side,transparent 72%,#000 80% 96%,transparent 100%)}
+.forge-ring::after{content:"";position:absolute;inset:10px 23px;border:1px dashed #ffc38cb5;border-radius:50%}
+.forge-light{position:absolute;bottom:30px;width:42%;height:74%;background:linear-gradient(0deg,#ffc26b8a,#ff90434f 35%,#ffc87b00 96%);filter:blur(8px)}
+.forge-light--left{left:7%;clip-path:polygon(0 100%,13% 100%,100% 0,67% 0)}
+.forge-light--right{right:7%;clip-path:polygon(87% 100%,100% 100%,33% 0,0 0)}
+.forge-stage::after{content:"";position:absolute;inset:auto 0 26px;height:18px;background:radial-gradient(ellipse 16px 5px at 11% 50%,#ffe1a9,#ff983d69 65%,transparent),radial-gradient(ellipse 16px 5px at 89% 50%,#ffe1a9,#ff983d69 65%,transparent)}
+#skills .skill-card[aria-current="true"] .forge-stage{opacity:1}
+#skills .skill-card[aria-current="true"] .forge-skill{animation:forge-levitate 4s ease-in-out infinite}
+#skills .skill-card[aria-current="true"] .forge-ring::before{animation:forge-heat 3s ease-in-out infinite}
+@keyframes forge-levitate{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes forge-heat{0%,100%{filter:brightness(.92)}50%{filter:brightness(1.34)}}
+@media(max-width:600px){
+ #skills .skill-track .skill-card{min-height:310px;padding:20px 9px 82px}
+ .forge-skill{gap:11px;padding-inline:4px}
+ .forge-ring{width:81%;height:45px;bottom:15px}
+ .forge-light{bottom:24px;width:46%}
+}

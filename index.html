@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Preet Shah’s projects, skills, and academic journey in a Devil May Cry anime-inspired fan portfolio.">
 <meta name="theme-color" content="#0c0a0e">
-<title>Preet Shah | The Agency</title>
+<title>Preet Shah | The Agency 3D</title>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="style.css?v=arcade">
 <link rel="stylesheet" href="agency.css?v=arcade">
-<link rel="stylesheet" href="worlds.css?v=map-alignment">
+<link rel="stylesheet" href="worlds.css?v=forge-stage">
 <link rel="preload" as="image" href="assets/dante-idle.webp">
 <link rel="preload" as="image" href="assets/dante-encore.webp">
 <script src="portfolio.js?v=arcade" defer></script>
 <script src="arcade.js" defer></script>
 <script src="loadout.js" defer></script>
+<link rel="stylesheet" href="depth.css">
+<script src="engine/portals.js" defer></script>
 </head>
 <body data-world="home">
 <a class="skip" href="#content">Skip to content</a>
@@ -27,7 +29,7 @@
  </div>
 </header>
 <main id="content" tabindex="-1">
-<section id="home" class="page home" data-title="Preet Shah | The Agency">
+<section id="home" class="page home" data-title="Preet Shah | The Agency 3D">
  <div class="hero wrap">
   <div class="hero-copy">
    <p class="eyebrow"><span></span> DEVIL MAY CRY FAN PORTFOLIO</p>
@@ -36,6 +38,7 @@
    <div class="actions"><a class="button primary" href="#projects" data-route="projects">Explore projects</a><a class="button" href="#contact" data-route="contact">Get in touch</a></div>
   </div>
   <div class="hero-visual">
+   <div class="depth-host depth-host--hero" aria-hidden="true"></div>
    <div class="eclipse" aria-hidden="true"></div>
    <figure class="portrait"><div class="photo-matte"><img id="portrait" src="assets/preet-portrait.webp" alt="Preet Shah" width="1076" height="1104"></div><figcaption><span>PREET SHAH</span><span>DEVELOPER</span></figcaption></figure>
    <button class="hero-dante dante-control" type="button" aria-label="Open Dante’s moves" aria-expanded="false" aria-controls="dante-arcade"><img src="assets/dante-lean.webp" alt=""><span>PLAY WITH DANTE</span></button>
@@ -91,26 +94,26 @@
  </div>
 </section>
 <section id="skills" class="page subpage" data-title="My Skills | Preet Shah">
- <div class="world-intro wrap"><p class="eyebrow"><span></span> THE ARSENAL</p><h1 tabindex="-1">My <em>Skills</em></h1><p class="world-description">The languages, frameworks, and tools I use to build and deploy.</p></div>
+ <div class="world-intro wrap"><div class="depth-host" aria-hidden="true"></div><p class="eyebrow"><span></span> THE ARSENAL</p><h1 tabindex="-1">My <em>Skills</em></h1><p class="world-description">The languages, frameworks, and tools I use to build and deploy.</p></div>
  <div class="world-content wrap">
   <section class="loadout" aria-labelledby="loadout-title">
    <div class="loadout-head"><div><h2 id="loadout-title">Loadout</h2><p id="loadout-help">Swipe or use the arrows to browse skills.</p></div>
     <div class="loadout-controls" hidden><button type="button" data-skill-step="-1" aria-label="Previous skill" aria-controls="skill-track">‹</button><output aria-live="polite">01 / 07</output><button type="button" data-skill-step="1" aria-label="Next skill" aria-controls="skill-track">›</button></div>
    </div>
    <div id="skill-track" class="skill-track" tabindex="0" aria-label="Skill cards" aria-describedby="loadout-help">
-    <article class="skill-card"><span class="skill-emblem" aria-hidden="true">⌘</span><div><h3>Programming Languages</h3><p>C Language, Java, Python, Object-Oriented Programming (OOP)</p></div></article>
-    <article class="skill-card"><span class="skill-emblem" aria-hidden="true">◇</span><div><h3>Web Development</h3><p>Django, MERN Stack (MongoDB, Express, React, Node.js)</p></div></article>
-    <article class="skill-card"><span class="skill-emblem" aria-hidden="true">☁</span><div><h3>Cloud Technologies</h3><p>AWS Cloud Services, EC2, S3, Lambda, Cloud Architecture Design</p></div></article>
-    <article class="skill-card"><span class="skill-emblem" aria-hidden="true">▤</span><div><h3>Database Management</h3><p>MySQL, MongoDB, Database Optimization & Query Handling</p></div></article>
-    <article class="skill-card"><span class="skill-emblem" aria-hidden="true">✦</span><div><h3>Product & Project Management</h3><p>Product Management, Leadership, Design Thinking, Agile Coordination</p></div></article>
-    <article class="skill-card"><span class="skill-emblem" aria-hidden="true">◎</span><div><h3>Soft & Technical Skills</h3><p>Leadership, Problem Solving, Creative Designing, Communication</p></div></article>
-    <article class="skill-card"><span class="skill-emblem" aria-hidden="true">⛨</span><div><h3>Cyber Security Basics</h3><p>Network Security Awareness, Ethical Hacking Fundamentals, Secure Coding</p></div></article>
+    <article class="skill-card"><div class="forge-stage" aria-hidden="true"><i class="forge-light forge-light--left"></i><i class="forge-light forge-light--right"></i><i class="forge-ring"></i></div><div class="forge-skill"><span class="skill-emblem" aria-hidden="true">⌘</span><div><h3>Programming Languages</h3><p>C Language, Java, Python, Object-Oriented Programming (OOP)</p></div></div></article>
+    <article class="skill-card"><div class="forge-stage" aria-hidden="true"><i class="forge-light forge-light--left"></i><i class="forge-light forge-light--right"></i><i class="forge-ring"></i></div><div class="forge-skill"><span class="skill-emblem" aria-hidden="true">◇</span><div><h3>Web Development</h3><p>Django, MERN Stack (MongoDB, Express, React, Node.js)</p></div></div></article>
+    <article class="skill-card"><div class="forge-stage" aria-hidden="true"><i class="forge-light forge-light--left"></i><i class="forge-light forge-light--right"></i><i class="forge-ring"></i></div><div class="forge-skill"><span class="skill-emblem" aria-hidden="true">☁</span><div><h3>Cloud Technologies</h3><p>AWS Cloud Services, EC2, S3, Lambda, Cloud Architecture Design</p></div></div></article>
+    <article class="skill-card"><div class="forge-stage" aria-hidden="true"><i class="forge-light forge-light--left"></i><i class="forge-light forge-light--right"></i><i class="forge-ring"></i></div><div class="forge-skill"><span class="skill-emblem" aria-hidden="true">▤</span><div><h3>Database Management</h3><p>MySQL, MongoDB, Database Optimization & Query Handling</p></div></div></article>
+    <article class="skill-card"><div class="forge-stage" aria-hidden="true"><i class="forge-light forge-light--left"></i><i class="forge-light forge-light--right"></i><i class="forge-ring"></i></div><div class="forge-skill"><span class="skill-emblem" aria-hidden="true">✦</span><div><h3>Product & Project Management</h3><p>Product Management, Leadership, Design Thinking, Agile Coordination</p></div></div></article>
+    <article class="skill-card"><div class="forge-stage" aria-hidden="true"><i class="forge-light forge-light--left"></i><i class="forge-light forge-light--right"></i><i class="forge-ring"></i></div><div class="forge-skill"><span class="skill-emblem" aria-hidden="true">◎</span><div><h3>Soft & Technical Skills</h3><p>Leadership, Problem Solving, Creative Designing, Communication</p></div></div></article>
+    <article class="skill-card"><div class="forge-stage" aria-hidden="true"><i class="forge-light forge-light--left"></i><i class="forge-light forge-light--right"></i><i class="forge-ring"></i></div><div class="forge-skill"><span class="skill-emblem" aria-hidden="true">⛨</span><div><h3>Cyber Security Basics</h3><p>Network Security Awareness, Ethical Hacking Fundamentals, Secure Coding</p></div></div></article>
    </div>
   </section>
  </div>
 </section>
 <section id="projects" class="page subpage" data-title="My Projects | Preet Shah">
- <div class="world-intro wrap"><p class="eyebrow"><span></span> DEMON CITY</p><h1 tabindex="-1">My <em>Projects</em></h1><p class="world-description">Projects in expense tracking, web automation, and career exploration.</p></div>
+ <div class="world-intro wrap"><div class="depth-host" aria-hidden="true"></div><p class="eyebrow"><span></span> DEMON CITY</p><h1 tabindex="-1">My <em>Projects</em></h1><p class="world-description">Projects in expense tracking, web automation, and career exploration.</p></div>
  <div class="world-content wrap">
 
 
@@ -156,7 +159,7 @@
   </div>
 </section>
 <section id="grades" class="page subpage" data-title="My Academic Journey | Preet Shah">
- <div class="world-intro wrap"><p class="eyebrow"><span></span> FROZEN SANCTUM</p><h1 tabindex="-1">My Academic <em>Journey</em></h1><p class="world-description">School results and semester grades from my engineering studies.</p></div>
+ <div class="world-intro wrap"><div class="depth-host" aria-hidden="true"></div><p class="eyebrow"><span></span> FROZEN SANCTUM</p><h1 tabindex="-1">My Academic <em>Journey</em></h1><p class="world-description">School results and semester grades from my engineering studies.</p></div>
  <div class="world-content wrap">
     <section class="grades-section">
 
@@ -210,7 +213,7 @@
   </div>
 </section>
 <section id="achievements" class="page subpage" data-title="Hall of Fame | Preet Shah">
- <div class="world-intro wrap"><p class="eyebrow"><span></span> THE SCARLET CATHEDRAL</p><h1 tabindex="-1">Hall of <em>Fame</em></h1><p class="world-description">Scholarships, internships, and professional certificates.</p></div>
+ <div class="world-intro wrap"><div class="depth-host" aria-hidden="true"></div><p class="eyebrow"><span></span> THE SCARLET CATHEDRAL</p><h1 tabindex="-1">Hall of <em>Fame</em></h1><p class="world-description">Scholarships, internships, and professional certificates.</p></div>
  <div class="world-content wrap">
   <article class="hall-honor">
    <img class="hall-crest" src="assets/hall-crest.webp" width="480" height="480" alt="">
@@ -230,7 +233,7 @@
  </div>
 </section>
 <section id="thoughts" class="page subpage" data-title="My Thoughts | Preet Shah">
- <div class="world-intro wrap"><p class="eyebrow"><span></span> THE HOLLOW REALM</p><h1 tabindex="-1">My <em>Thoughts</em></h1><p class="world-description">What I’m learning about building software with AI.</p></div>
+ <div class="world-intro wrap"><div class="depth-host" aria-hidden="true"></div><p class="eyebrow"><span></span> THE HOLLOW REALM</p><h1 tabindex="-1">My <em>Thoughts</em></h1><p class="world-description">What I’m learning about building software with AI.</p></div>
  <div class="world-content wrap">
 
 
@@ -246,7 +249,7 @@
   </div>
 </section>
 <section id="contact" class="page subpage" data-title="Let’s Connect | Preet Shah">
- <div class="world-intro wrap"><p class="eyebrow"><span></span> THE LAST SAFEHOUSE</p><h1 tabindex="-1">Let’s <em>Connect</em></h1><p class="world-description">I’d love to hear from you — whether it’s a collaboration idea, internship opportunity, or just to say hi!</p></div>
+ <div class="world-intro wrap"><div class="depth-host" aria-hidden="true"></div><p class="eyebrow"><span></span> THE LAST SAFEHOUSE</p><h1 tabindex="-1">Let’s <em>Connect</em></h1><p class="world-description">I’d love to hear from you — whether it’s a collaboration idea, internship opportunity, or just to say hi!</p></div>
  <div class="world-content wrap">
 
 

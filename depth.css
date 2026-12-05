@@ -1,0 +1,16 @@
+/* The canvas is decorative; the portfolio remains usable with WebGL disabled. */
+.depth-host{position:absolute;z-index:-1;pointer-events:none;inset:-6% 0 auto auto;width:min(42%,480px);height:112%;opacity:0;transition:opacity .4s}
+.depth-host[data-ready]{opacity:.94}
+.depth-host--hero{inset:0 1% 0 auto;width:96%;height:100%}
+.depth-host canvas{display:block;width:100%;height:100%}
+.hero-visual:has(.depth-host[data-ready]) .eclipse{opacity:.25}
+.subpage .world-intro:has(.depth-host[data-ready])::before{opacity:.12}
+.subpage .world-intro>.depth-host{z-index:-1}
+@media(max-width:820px){
+ .depth-host{width:55%;right:-1%;opacity:.6}
+ .depth-host--hero{width:100%;right:0}
+}
+@media(max-width:610px){
+ .depth-host[data-ready]:not(.depth-host--hero){opacity:.42;right:0;top:12%;height:80%;width:60%}
+ .depth-host--hero[data-ready]{opacity:.95}
+}
