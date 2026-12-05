@@ -187,4 +187,6 @@ html[data-motion="off"] .arcade-stage[data-move="blast"] .stage-effects{width:10
  .selected .project-card:not(:first-child) .case-art{aspect-ratio:2.3}
  .top .developer-brand{gap:7px}
 }
-.portal small{margin:6px 0 0}
+.portal small{display:flex;align-items:center;gap:7px;margin:6px 0 0}
+.portal small .sigil{display:grid;place-items:center;flex:0 0 1.15em;align-self:center;line-height:1;font-size:1.1rem}
+.portal small span:last-child{text-wrap:balance}
