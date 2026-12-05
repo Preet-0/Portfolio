@@ -136,30 +136,54 @@ html[data-motion="off"] .arcade-stage[data-move="blast"] .stage-effects{width:10
  .hall-card .view-btn{grid-column:2;justify-self:start}
  .hall-card h3{font-size:1.34rem}
 }
-.top .developer-brand {
-  position: relative;
-  width: max-content;
-  padding: 1px 8px 7px 3px;
-  color: #fff0e7;
-  font: 900 clamp(1.55rem, 2.8vw, 2.85rem)/.87 var(--display);
-  font-style: italic;
-  letter-spacing: -.018em;
-  text-shadow: 0 0 20px #ff505734;
+/* Header wordmark */
+.top .developer-brand{display:inline-flex;align-items:center;gap:10px;width:max-content;padding:3px 5px 5px 0;color:#f9e9de;font:900 italic clamp(1.38rem,2.6vw,2.6rem)/1 var(--display);letter-spacing:.012em}
+.top .developer-brand span{margin:0;font-size:inherit;color:inherit}
+.developer-type{position:relative;white-space:nowrap}
+.developer-type strong{font-weight:inherit;color:#ff7880}
+.developer-type::after{content:"";position:absolute;right:-3%;bottom:-4px;width:62%;height:3px;background:linear-gradient(90deg,#ff667124,#ff6671 80%,#ffcab8);clip-path:polygon(0 100%,100% 0,88% 100%);transform-origin:right;transition:scale .24s}
+.developer-brand:hover .developer-type::after{scale:1.12 1}
+.top .developer-sigil{display:grid;place-items:center;width:.91em;height:1.02em;background:#ff6671;clip-path:polygon(55% 0,98% 22%,95% 69%,42% 100%,2% 77%,8% 30%)}
+.developer-sigil::before{content:"";width:84%;height:84%;background:#1d131a;clip-path:inherit}
+.developer-sigil::after{content:"";position:absolute;width:.48em;height:.59em;background:#ffd0c1;clip-path:polygon(85% 0,57% 42%,90% 42%,17% 100%,41% 57%,8% 57%)}
+.top{background:linear-gradient(128deg,#1a1119,#100d14 50%);border-bottom-color:rgb(var(--rgb)/.25)}
+.top .navigation a:focus-visible{outline-offset:0}
+
+/* Project chapters */
+.selected .project-container{grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}
+.selected .project-card:first-child{grid-row:span 2}
+.selected .project-card:first-child .case-art{aspect-ratio:1.76}
+.selected .project-card:not(:first-child){display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1fr)}
+.selected .project-card:not(:first-child) .case-art{aspect-ratio:auto;border-bottom:0;border-right:1px solid #ffebf329}
+.selected .project-card:not(:first-child) h2{font-size:clamp(1.45rem,2.35vw,2.4rem)}
+.selected .project-card:first-child h2{font-size:clamp(2.15rem,4.3vw,4rem)}
+.project-card{--project-ink:#e0a3ff}
+.project-card:first-child{--project-ink:#ffadb2}
+.project-card:nth-child(2){--project-ink:#ffbf80}
+.project-card .case-label{color:var(--project-ink)}
+.project-card .case-art{position:relative}
+.project-card .case-art::after{content:"";position:absolute;inset:auto 0 0;height:25%;pointer-events:none;background:linear-gradient(transparent,#100b15ab)}
+.project-card:hover img,.project-card:focus-within img{transform:scale(1.025)}
+.project-links .btn:first-child{border-color:var(--project-ink)}
+.project-links .btn:first-child:hover{background:var(--project-ink);color:#130e15}
+.portal::after{content:"";position:absolute;inset:7px;border:1px solid rgb(var(--rgb)/.23);clip-path:polygon(0 0,22px 0,22px 2px,2px 2px,2px 22px,0 22px,0 0,100% 0,100% 100%,calc(100% - 22px) 100%,calc(100% - 22px) calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) calc(100% - 22px),100% calc(100% - 22px),100% 0);pointer-events:none}
+.portal:focus-visible,.portal:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+.subpage.enter .world-intro h1,.home.enter .hero h1{animation:world-title-arrive .52s cubic-bezier(.22,.61,.36,1) both}
+@keyframes world-title-arrive{from{translate:-14px 0;opacity:0}to{translate:0 0;opacity:1}}
+@media(max-width:960px){
+ .selected .project-card:not(:first-child){grid-template-columns:1fr}
+ .selected .project-card:not(:first-child) .case-art{aspect-ratio:2.8;border-right:0}
 }
-.developer-brand strong {
-  color: #ff6671;
-  font-weight: inherit;
+@media(max-width:820px){
+ .top-inner>.navigation{margin-top:41px}
+ .mascot{width:54px;height:54px}
+ .page{scroll-margin-top:147px}
 }
-.developer-brand::after {
-  content: "";
-  position: absolute;
-  inset: auto 3% 0 22%;
-  height: 4px;
-  background: linear-gradient(90deg, transparent, #ff4d61 46%, #ff9b9c);
-  clip-path: polygon(3% 100%, 100% 0, 89% 100%);
-}
-.developer-brand:hover strong {color: #ff9b9c}
-@media (max-width: 820px) {
-  .top-inner>.navigation {margin-top: 41px}
-  .page {scroll-margin-top: 147px}
+@media(max-width:610px){
+ .selected .project-container{grid-template-columns:1fr}
+ .selected .project-card:first-child{grid-row:auto}
+ .selected .project-card:first-child .case-art{aspect-ratio:2.1}
+ .selected .project-card:not(:first-child) .case-art{aspect-ratio:2.3}
+ .top .developer-brand{gap:7px}
 }
